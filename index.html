@@ -15,7 +15,7 @@
    PICTURE papel picado band under the title; photo cards for each place
    COLOUR warm white ground, rosa mexicano lead, jade and marigold support, red for warnings
    TYPE Alfa Slab One headings + Figtree text
-   LAYOUT same as the Portugal page: title and trip facts, sticky section bar, days first, then bookings, know-before-you-go, costs, places, friend's list, sources */
+   LAYOUT same as the Portugal page: title, sticky section bar, days first, then bookings, know-before-you-go, costs, places, sources */
 :root {
   --bg: #FBF8F4; --surface: #FFFFFF; --ink: #1F1A24; --muted: #5F5866; --line: #E7DFD6;
   --rosa: #B8165A; --rosa-soft: #FBE4EE; --jade: #0B7560; --jade-soft: #DDF2EC;
@@ -168,21 +168,6 @@ details.day.travel { background: var(--rosa-soft); }
 .dest .meta { font-size: 0.86rem !important; color: var(--muted); }
 .chip { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--rosa-soft); color: var(--rosa); width: fit-content; }
 
-/* friend's list */
-.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
-th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 0.82rem; color: var(--muted); }
-tr:last-child td { border-bottom: 0; }
-.st { font-size: 0.74rem; font-weight: 700; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
-.st-in { background: var(--jade-soft); color: var(--jade); }
-.st-opt { background: var(--sun-soft); color: var(--ink); }
-.st-out { background: var(--warn-soft); color: var(--warn); }
-@media (max-width: 600px) {
-  .stack thead { display: none; }
-  .stack tr { display: grid; padding: 10px 14px; border-bottom: 1px solid var(--line); gap: 2px; }
-  .stack td { padding: 0; border: 0; }
-}
 details.src { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
 details.src summary { cursor: pointer; font-weight: 600; }
 details.src ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 0.86rem; overflow-wrap: anywhere; }
@@ -193,18 +178,11 @@ details.src h4 { margin: 14px 0 0; font-size: 0.92rem; }
 <div class="wrap">
   <header>
     <h1>Mexico City, Jan 10–17</h1>
-    <p class="lede">Four of you, one week, based a block off Paseo de la Reforma. Every hour, price and rule here was checked online on Dec 10, 2026. Anything a source couldn't fully confirm carries a label.</p>
-    <div class="glance">
-      <div class="g"><span>Fly in</span><b>Sun Jan 10 · lands 13:15</b><small>Aeromexico from Atlanta · MEX Terminal 2</small></div>
-      <div class="g"><span>Fly home</span><b>Sun Jan 17 · departs 11:00</b><small>Be at the airport by 8:00 (3 hours ahead)</small></div>
-      <div class="g"><span>Your Airbnb</span><b>Río Amazonas 16, apt 402</b><small>Col. Cuauhtémoc, 06500 · <a href="https://www.google.com/maps/search/?api=1&query=R%C3%ADo%20Amazonas%2016%2C%20Cuauht%C3%A9moc%2C%2006500%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener">Map</a></small></div>
-      <div class="g"><span>January weather</span><b>72°F days, 47°F nights</b><small>Dry season · sunset about 6:15 pm</small></div>
-    </div>
   </header>
 
   <div class="controls sticky">
     <nav class="jump" aria-label="Sections">
-      <a href="#days">Days</a><a href="#book">Booking</a><a href="#know">Know before you go</a><a href="#costs">Costs</a><a href="#places">Places</a><a href="#friend">Friend's list</a><a href="#sources">Sources</a>
+      <a href="#days">Days</a><a href="#book">Booking</a><a href="#know">Know before you go</a><a href="#costs">Costs</a><a href="#places">Places</a><a href="#sources">Sources</a>
     </nav>
   </div>
 
@@ -281,14 +259,6 @@ details.src h4 { margin: 14px 0 0; font-size: 0.92rem; }
       <p>The tag shows the day each place is on the plan.</p>
     </div>
     <div class="dests" id="destList"></div>
-  </section>
-
-  <section id="friend">
-    <div class="section-head">
-      <h2>Your friend's list</h2>
-      <p>All 27 of their suggestions and where each one landed. 23 are in the plan, 2 are options, and 2 are out.</p>
-    </div>
-    <div class="tbl"><table class="stack"><thead><tr><th>Suggestion</th><th>Status</th><th>Where it is</th></tr></thead><tbody id="friendRows"></tbody></table></div>
   </section>
 
   <section id="sources">
@@ -495,36 +465,6 @@ const PHOTOS = {"teotihuacan": ["Juan Carlos Fonseca Mata", "CC BY-SA 4.0", "htt
     { img: "xochimilco", name: "Xochimilco", when: "Sat Jan 16", text: "Painted trajinera boats on the canals, hired by the hour.", jan: "Official rate MXN 750 an hour per boat." }
   ];
 
-  const FRIEND = [
-    ["Pyramids / Teotihuacán", "in", "Mon Jan 11"],
-    ["Xochimilco", "in", "Sat Jan 16"],
-    ["Isla de las Muñecas", "opt", "Sat Option B; sources conflict on whether it's open"],
-    ["Bellas Artes", "in", "Wed Jan 13, the murals"],
-    ["Ballet Folklórico", "in", "Sun Jan 10, Christmas show at the castle. No Bellas Artes shows that week"],
-    ["Palacio de Minería", "in", "Wed Jan 13 (closed Mon–Tue)"],
-    ["Palacio Postal", "in", "Wed Jan 13"],
-    ["Casa de los Azulejos", "in", "Wed Jan 13"],
-    ["Torre Latinoamericana", "in", "Wed Jan 13 at sunset"],
-    ["Catedral Metropolitana", "in", "Wed Jan 13"],
-    ["Gran Hotel elevator", "in", "Wed Jan 13, lunch on the terrace; elevator access for non-guests unconfirmed"],
-    ["Pastelería Ideal", "in", "Wed Jan 13"],
-    ["El Moro, plain churros and chocolate", "in", "Wed Jan 13"],
-    ["Basílica de Guadalupe", "in", "Mon Jan 11"],
-    ["Tlatelolco", "in", "Mon Jan 11, if time"],
-    ["Castillo de Chapultepec", "in", "Tue Jan 12"],
-    ["El Lago de los Cisnes", "out", "Its Chapultepec season is reported for Feb 2–14, 2027, after you leave"],
-    ["Museo de Antropología", "in", "Tue Jan 12"],
-    ["Coyoacán market", "in", "Fri Jan 15, a light bite (tostadas)"],
-    ["UNAM library", "in", "Fri Jan 15"],
-    ["Walk Condesa, Polanco, Zona Rosa", "in", "Condesa Fri · Polanco Tue · Zona Rosa near the flat"],
-    ["Museo Soumaya", "in", "Tue Jan 12, after the castle"],
-    ["Museo Tamayo", "opt", "Tue Jan 12, if you have energy"],
-    ["Centro cantinas, tequila not margs", "in", "Wed Jan 13 evening"],
-    ["Tepito and Lagunilla", "out", "Not in the plan"],
-    ["Café de Tacuba", "in", "Wed Jan 13 breakfast"],
-    ["Bar La Ópera", "in", "Wed Jan 13 evening"]
-  ];
-
   const SOURCES = [
     ["Arrival, airport and city", ["https://mexicocity.cdmx.gob.mx/aeropuerto/", L.aicm, L.uber, "https://www.unotv.com/nacional/aicm-despliega-operativo-contra-uber-didi-revive-debate-tarifas-de-taxis-aeropuerto/", L.fma, "https://mexicocity.cdmx.gob.mx/e/getting-around/using-the-metro/", "https://mexicocity.cdmx.gob.mx/e/getting-around/metrobus/", "https://ecobici.cdmx.gob.mx/en/plans-and-rates", L.bici, "https://www.openstreetmap.org/api/0.6/way/6029561/full", "https://en.wikipedia.org/wiki/Mexico_City", "https://www.timeanddate.com/sun/mexico/mexico-city?month=1&year=2027", "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=en", "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html", "https://www.foxnews.com/travel/americans-warned-world-cup-travel-routes-could-carry-crime-kidnapping-risks", "https://politica.expansion.mx/cdmx/2026/12/07/festival-luces-de-invierno-2026-conciertos-gratis-zocalo"]],
     ["Shows and museums", [L.navidades, "https://www.balletfolkloricodemexico.com.mx/presentaciones/", "https://mexiconewsdaily.com/culture/ballet-folklorico-us-tour-75th-anniversary/", L.mna, "https://www.chilango.com/noticias/costo-boleto-museo-de-antropologia-2026/", L.castillo, "https://mnh.inah.gob.mx/general-info", L.tamayo, L.anfibium, L.soumaya, L.jumex, L.fridaVisit, L.frida, L.anahuacalli, L.unam, L.bazar, L.trajinera, "https://www.adn40.mx/tiempo-libre/2026-06-06/planazo-precios-de-trajineras-tras-restauracion-del-embarcadero-de-cuemanco/", L.trajitours, "https://www.tusbuenasnoticias.com/noticias/turismo/2026/02/03/56342-xochimilco-en-trajinera-costos-y-que-incluye-los-trajitours", "https://www.dedinero.com.mx/todo-es-dinero/isla-de-las-munecas-xochimilco-cuanto-cuesta-ir-en-trajinera-y-el-precio-de-la-entrada-oficial-en-2025/", "https://www.chilango.com/que-hacer/el-lago-de-los-cisnes-cdmx-ballet-orquesta-en-vivo/amp/"]],
@@ -630,10 +570,6 @@ const PHOTOS = {"teotihuacan": ["Juan Carlos Fonseca Mata", "CC BY-SA 4.0", "htt
     document.getElementById("destList").innerHTML = DESTS.map(x => `<article class="dest">${fig(x.img, x.name)}
       <div class="body"><span class="chip">${esc(x.when)}</span><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p><p class="meta">${esc(x.jan)}</p></div></article>`).join("");
   }
-  function renderFriend() {
-    const LBL = { in: "In the plan", opt: "Option", out: "Out" };
-    document.getElementById("friendRows").innerHTML = FRIEND.map(([n, s, w]) => `<tr><td><b>${esc(n)}</b></td><td><span class="st st-${s}">${LBL[s]}</span></td><td>${esc(w)}</td></tr>`).join("");
-  }
   function renderSources() {
     let html = SOURCES.map(([h, urls]) => `<h4>${esc(h)}</h4><ul>${[...new Set(urls)].map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>`).join("");
     if (typeof PHOTOS !== "undefined") {
@@ -642,7 +578,7 @@ const PHOTOS = {"teotihuacan": ["Juan Carlos Fonseca Mata", "CC BY-SA 4.0", "htt
     document.getElementById("srcList").innerHTML = html;
   }
 
-  renderDays(); renderBook(); renderCosts(); renderPlaces(); renderFriend(); renderSources();
+  renderDays(); renderBook(); renderCosts(); renderPlaces(); renderSources();
   if (/^#d-/.test(location.hash)) { const d = document.getElementById(location.hash.slice(1)); if (d) d.open = true; }
 }
 </script>
